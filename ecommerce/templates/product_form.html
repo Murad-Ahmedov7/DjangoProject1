@@ -1,0 +1,30 @@
+{% extends "ecommerce/base.html" %}
+
+
+{% block title %} {% if mode == "edit" %} Edit Product {% else %} New Product {% endif %} - Mini Product {% endblock %}
+
+{% block content %}
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div>
+            {{ form.name.label_tag }} {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+
+        <div>
+            {{ form.price.label_tag }} {{ form.price }}
+            {{ form.price.errors }}
+        </div>
+
+        <div>
+            {{ form.quantity.label_tag }} {{ form.quantity }}
+            {{ form.quantity.errors }}
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            {% if mode == "edit" %} Update {% else %} Create {% endif %}
+        </button>
+        <a href="{% url 'ecommerce:product_list' %}">Go Back</a>
+    </form>
+{% endblock %}

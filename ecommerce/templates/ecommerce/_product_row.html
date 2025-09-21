@@ -1,0 +1,12 @@
+<div style="border:1px solid #ccc; padding:10px; margin-bottom:15px; width:300px;">
+  <h3><a href="#">{{ p.name }}</a></h3>
+  <img src="{{ p.imageUrl }}" alt="{{ p.name }}" width="200" height="150" style="display:block; margin-bottom:10px;">
+  <p>Price: {{ p.price }}</p>
+  <p>Quantity: {{ p.quantity }}</p>
+  <p>Created at: {{ p.created_at|date:"Y-m-d H:i" }}</p>
+  {% if p.updated_at %}
+    <p style="color:gray; font-size:smaller;">
+      Updated: {{ p.updated_at|date:"Y-m-d H:i" }}
+    </p>
+  {% endif %}
+</div>
